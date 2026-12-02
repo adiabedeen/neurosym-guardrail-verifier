@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "neurosym-guardrail-verifier"
+version = "0.1.0"
+description = "Counterexample-guided neuro-symbolic invariant verification and UNSAT-core refinement for LLM outputs."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["pyyaml>=6.0"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "mypy>=1.11"]
+
+[tool.setuptools.packages.find]
+where = ["src"]

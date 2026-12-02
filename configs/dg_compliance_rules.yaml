@@ -1,0 +1,17 @@
+rules:
+  - id: "R1_LITHIUM_UN3480_PACKING"
+    description: "Lithium-ion batteries shipped alone (UN3480) require Packing Instruction 965 and cannot be marked non-restricted."
+    antecedent:
+      un_number: "UN3480"
+    consequent:
+      packing_instruction: "PI965"
+      is_regulated: true
+  - id: "R2_AIR_CARGO_QUANTITY_CAP"
+    description: "Passenger aircraft lithium metal shipments above 2.5 kg net weight are forbidden."
+    antecedent:
+      transport_mode: "PAX_AIR"
+      chemistry: "LITHIUM_METAL"
+    numeric_bound:
+      field: "net_weight_kg"
+      op: "<="
+      value: 2.5
